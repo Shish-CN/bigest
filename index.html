@@ -1,144 +1,70 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f5f7"><meta name="description" content="面向日常交流的英语语法互动学习手册">
-<title>Everyday English · 英语语法练习室</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f6f8">
+<meta name="description" content="用生活例句学习英语语法的交互式学习手册">
 <link rel="manifest" href="./manifest.webmanifest">
+<title>英语语法学习空间 · Everyday English</title>
 <style>
-:root{--ink:#202638;--muted:#687187;--line:#e7eaf1;--paper:#fff;--bg:#f6f7fb;--blue:#5269d9;--blue2:#edf0ff;--green:#18866b;--shadow:0 12px 35px #26345b0c}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Noto Sans SC",sans-serif}
-button,input{font:inherit}button{cursor:pointer}.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:30px;padding:28px}
-.sidebar{position:sticky;top:20px;height:calc(100vh - 40px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px 16px;box-shadow:var(--shadow)}
-.brand{padding:2px 10px 18px;border-bottom:1px solid var(--line);margin-bottom:16px}.brand small{color:var(--blue);font-weight:800;letter-spacing:.12em}.brand h2{margin:4px 0;font-size:20px}.brand p{margin:0;color:var(--muted);font-size:12px}
-.nav-title{font-size:11px;color:#9299aa;font-weight:800;letter-spacing:.12em;padding:8px 10px}.nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;margin:2px 0;text-decoration:none;color:#626b80;border-radius:10px;font-size:13px;transition:.2s}.nav a:hover,.nav a.active{background:var(--blue2);color:var(--blue)}.nav .num{font-size:10px;opacity:.65;width:18px}
-main{min-width:0}.hero{padding:30px 34px;border-radius:22px;background:linear-gradient(125deg,#202b52,#4559b4);color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"A a";position:absolute;right:36px;top:0;font-size:150px;font-weight:900;opacity:.08;line-height:1}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.75;font-weight:800}.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.2;margin:10px 0}.hero p{max-width:660px;color:#e0e5ff;margin:0}.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.pill{border:1px solid #ffffff40;border-radius:99px;padding:5px 11px;font-size:12px;color:#f2f4ff}
-.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:20px 0;flex-wrap:wrap}.search{flex:1;min-width:200px;position:relative}.search input{width:100%;padding:12px 15px 12px 40px;border:1px solid var(--line);border-radius:12px;background:white;outline:none}.search input:focus{border-color:#9aa6f0;box-shadow:0 0 0 3px #5269d91a}.search span{position:absolute;left:14px;top:9px;color:#8b93a6}.tool-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:#4d5871;padding:9px 13px;border-radius:10px;font-size:13px;transition:.2s}.btn:hover{border-color:#aab4ee;color:var(--blue);transform:translateY(-1px)}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.progress-wrap{background:white;border:1px solid var(--line);border-radius:13px;padding:13px 16px;margin-bottom:22px;display:flex;align-items:center;gap:14px}.progress-track{height:7px;background:#edf0f6;border-radius:20px;flex:1;overflow:hidden}.progress-fill{height:100%;background:linear-gradient(90deg,#687ce8,#36b99a);width:0;transition:width .35s}.progress-label{font-size:12px;color:var(--muted);white-space:nowrap}
-.lesson{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin:0 0 18px;box-shadow:var(--shadow);scroll-margin-top:22px;transition:border-color .25s,transform .25s}.lesson:hover{border-color:#d5daf4}.lesson-head{display:flex;align-items:flex-start;gap:14px}.lesson-num{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:var(--blue2);color:var(--blue);display:grid;place-items:center;font-weight:800}.lesson h2{margin:0;font-size:22px;line-height:1.3}.subtitle{font-size:13px;color:var(--muted);margin-top:4px}.definition{margin:20px 0 14px;padding:15px 17px;background:#f8f9fd;border-left:3px solid var(--blue);border-radius:0 10px 10px 0}.definition strong{display:block;margin-bottom:4px}.rule{color:#525e75;margin:8px 0}.formula{display:inline-block;background:#eef1ff;color:#3f51b7;padding:3px 9px;border-radius:6px;font-weight:700;font-size:13px}
-.examples-title{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px}.examples-title h3{font-size:15px;margin:0}.examples-title small{color:#9098aa}.examples{display:grid;grid-template-columns:1fr 1fr;gap:9px}.example{border:1px solid #edf0f5;border-radius:11px;padding:11px 12px;display:flex;gap:10px;align-items:flex-start;min-width:0}.example .idx{color:#a0a7b6;font-size:11px;padding-top:2px}.example-content{flex:1;min-width:0}.en{font-weight:650;line-height:1.5}.zh{font-size:12px;color:var(--muted);margin-top:3px}.speak{border:0;background:#f0f2f8;color:#65708a;border-radius:8px;width:30px;height:30px;flex:0 0 30px}.speak:hover{background:var(--blue2);color:var(--blue)}.speak.playing{background:#e5f6f1;color:var(--green)}
-.lesson-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}.check{display:flex;align-items:center;gap:8px;color:#657087;font-size:13px}.check input{accent-color:var(--green);width:16px;height:16px}.quiz{margin-top:14px;border:1px dashed #dce1ef;border-radius:12px;padding:13px 15px}.quiz summary{cursor:pointer;color:#5363bd;font-weight:700;font-size:13px}.quiz p{margin:10px 0 4px;font-size:13px}.answer{color:var(--green);font-weight:700;display:none}.quiz.open .answer{display:block}
-footer{text-align:center;color:#969daf;font-size:12px;padding:25px 10px}.empty{display:none;text-align:center;padding:40px;color:var(--muted)}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#202638;color:#fff;padding:9px 15px;border-radius:10px;font-size:13px;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:850px){.layout{display:block;padding:14px}.sidebar{position:sticky;z-index:5;top:0;height:auto;max-height:44vh;margin-bottom:14px;padding:13px;border-radius:14px}.brand{padding:0 5px 10px;margin-bottom:8px}.brand h2{font-size:17px}.brand p{display:none}.nav-title{padding:4px 6px}.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.nav a{padding:6px;font-size:12px}.hero{padding:24px 22px}.hero:after{font-size:100px;right:15px}.lesson{padding:20px 17px}.examples{grid-template-columns:1fr}.lesson h2{font-size:20px}}
-@media(max-width:420px){.layout{padding:9px}.sidebar{max-height:38vh}.nav{grid-template-columns:1fr 1fr}.hero{padding:20px 17px}.tool-actions{width:100%}.tool-actions .btn{flex:1}.progress-wrap{gap:8px;padding:11px}.progress-label{font-size:11px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-
-/* iOS-inspired responsive redesign */
-:root{--ink:#1d1d1f;--muted:#777982;--line:#e8e8ed;--paper:#fff;--bg:#f5f5f7;--blue:#007aff;--blue2:#eaf3ff;--green:#30a46c;--shadow:0 8px 28px rgba(0,0,0,.045)}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,"Noto Sans SC",sans-serif;letter-spacing:-.012em}
-.sidebar,.lesson,.progress-wrap{border-color:rgba(60,60,67,.08);box-shadow:0 2px 12px rgba(0,0,0,.035)}
-.sidebar{border-radius:22px}.nav a{border-radius:12px;font-weight:550}.nav a.active{background:#eaf3ff;color:#007aff}
-.hero{background:linear-gradient(135deg,#1677e8 0%,#4b9df5 100%);border-radius:26px;box-shadow:0 10px 30px rgba(0,122,255,.13)}
-.hero h1{letter-spacing:-.04em}.pill{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);backdrop-filter:blur(12px)}
-.search input{border-radius:14px;background:#fff;border-color:#e5e5ea;min-height:46px}
-.btn{border-radius:12px;min-height:42px}.btn.primary{background:#007aff}
-.lesson{border-radius:22px;padding:28px 30px}.lesson-num{border-radius:13px;background:#eaf3ff;color:#007aff}
-.definition{background:#f5f8fc;border-left-color:#007aff;border-radius:0 14px 14px 0}
-.example{border-radius:14px;border-color:#ededf0;background:#fff;padding:13px}
-.speak{border-radius:50%;width:36px;height:36px;flex-basis:36px;background:#f2f2f7;color:#007aff}
-.check input{width:19px;height:19px;accent-color:#007aff}.quiz{border-radius:15px}
-.toast{bottom:calc(22px + env(safe-area-inset-bottom));border-radius:14px}
-@media(max-width:850px){
- html{scroll-padding-top:145px}
- body{background:#f5f5f7}
- .layout{display:block;padding:0 0 calc(24px + env(safe-area-inset-bottom))}
- .sidebar{position:sticky;top:0;z-index:20;height:auto;max-height:none;overflow:visible;margin:0 -1px 14px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border:0;border-bottom:1px solid rgba(60,60,67,.12);border-radius:0 0 18px 18px;background:rgba(250,250,252,.88);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);box-shadow:0 3px 16px rgba(0,0,0,.045)}
- .brand{display:flex;align-items:center;gap:9px;padding:0 2px 10px;margin:0;border:0}
- .brand small{font-size:9px;letter-spacing:.11em;white-space:nowrap}
- .brand h2{font-size:16px;line-height:1.2;margin:0;font-weight:750;letter-spacing:-.03em}
- .brand p{display:none}.nav-title{display:none}
- .nav{display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:1px 0 3px;scroll-snap-type:x proximity}
- .nav::-webkit-scrollbar{display:none}
- .nav a{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start;padding:8px 12px;margin:0;border:1px solid rgba(60,60,67,.08);border-radius:999px;background:#fff;font-size:12px;line-height:1.25;min-height:36px}
- .nav a.active{background:#007aff;color:#fff;border-color:#007aff}.nav .num{display:none}
- main{padding:0 16px;min-width:0}
- .hero{padding:25px 22px 23px;border-radius:23px}.hero:after{font-size:105px;right:12px;top:8px}
- .eyebrow{font-size:10px}.hero h1{font-size:29px;line-height:1.2;margin:9px 0 10px;max-width:310px}
- .hero p{font-size:13px;line-height:1.65;max-width:95%}
- .hero-meta{gap:6px;margin-top:16px}.pill{font-size:10px;padding:5px 9px}
- .toolbar{display:grid;grid-template-columns:1fr;gap:9px;margin:15px 0}
- .search{min-width:0;width:100%}.search input{min-height:48px;padding-left:42px;font-size:14px}
- .tool-actions{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}.tool-actions .btn{width:100%;min-height:43px}
- .progress-wrap{border-radius:15px;padding:12px 14px;gap:10px;margin-bottom:15px}
- .progress-wrap strong{font-size:12px!important;white-space:nowrap}.progress-track{height:6px}
- .progress-label{font-size:11px}
- .lesson{padding:21px 17px;margin-bottom:13px;border-radius:20px;scroll-margin-top:145px}
- .lesson-head{gap:11px}.lesson-num{width:34px;height:34px;flex-basis:34px;border-radius:11px;font-size:13px}
- .lesson h2{font-size:19px;line-height:1.35;overflow-wrap:anywhere}.subtitle{font-size:12px;line-height:1.5}
- .definition{margin:16px 0 13px;padding:13px 14px;font-size:13px;line-height:1.7}
- .definition strong{font-size:13px}.rule{font-size:13px;line-height:1.7}.rule p{margin:7px 0}
- .examples-title{margin:19px 0 10px;gap:8px}.examples-title h3{font-size:14px}
- .examples-title small{font-size:10px;white-space:nowrap}
- .examples{grid-template-columns:1fr;gap:8px}
- .example{padding:11px 10px;gap:9px;border-radius:13px}.example .idx{font-size:10px;padding-top:3px}
- .en{font-size:14px;line-height:1.48;overflow-wrap:anywhere}.zh{font-size:12px;line-height:1.5}
- .speak{width:38px;height:38px;flex-basis:38px;min-width:38px}
- .lesson-foot{margin-top:15px;padding-top:13px}.check{font-size:12px;min-height:35px}
- .quiz{padding:12px 13px}.quiz summary{font-size:12px;line-height:1.5}
- footer{font-size:11px;line-height:1.7;padding:20px 6px}
+:root{--bg:#f5f6f8;--surface:#fff;--sidebar:#f9fafb;--ink:#1f2329;--sub:#646a73;--muted:#8f959e;--line:#e8eaee;--blue:#3370ff;--blue-soft:#eaf2ff;--green:#16a36a;--shadow:0 1px 3px rgba(31,35,41,.04);--radius:10px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:256px minmax(0,1fr)}
+.sidebar{position:sticky;top:0;height:100vh;background:var(--sidebar);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:20;min-width:0}
+.brand{padding:22px 20px 18px;border-bottom:1px solid var(--line)}.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;margin-bottom:12px}.brand h1{font-size:15px;margin:0;font-weight:700;letter-spacing:.1px}.brand p{font-size:11px;color:var(--muted);margin:3px 0 0}
+.nav-head{padding:17px 18px 8px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;font-weight:650;letter-spacing:.04em}.nav-scroll{overflow:auto;padding:0 10px 20px;flex:1}
+.group{margin:5px 0}.group-toggle{width:100%;border:0;background:transparent;display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:6px;color:#555d68;text-align:left;font-size:12px;font-weight:650}.group-toggle:hover{background:#f0f2f5}.group-toggle .arrow{font-size:10px;color:#9299a3;transition:transform .18s}.group.closed .arrow{transform:rotate(-90deg)}.group.closed .group-links{display:none}
+.group-links{padding:1px 0 3px 8px}.nav-link{display:flex;align-items:center;gap:9px;text-decoration:none;color:#555d68;padding:7px 9px;margin:2px 0;border-radius:6px;font-size:12px;line-height:1.4}.nav-link:hover{background:#f0f2f5;color:var(--ink)}.nav-link.active{background:var(--blue-soft);color:#245bdb;font-weight:600}.nav-num{color:#a0a5ad;font-size:10px;width:17px;flex:0 0 17px}
+.sidebar-bottom{border-top:1px solid var(--line);padding:12px 17px;color:var(--muted);font-size:11px}
+.workspace{min-width:0}.topbar{height:54px;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:12;backdrop-filter:blur(12px)}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:#424850;font-weight:600}.top-actions{display:flex;align-items:center;gap:8px}
+.content{max-width:1050px;margin:0 auto;padding:34px 42px 70px}
+.intro{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px 30px 25px;box-shadow:var(--shadow)}.intro-label{font-size:10px;color:var(--blue);font-weight:750;letter-spacing:.1em;text-transform:uppercase}.intro h2{font-size:27px;line-height:1.35;letter-spacing:-.5px;margin:8px 0 8px;font-weight:700}.intro p{color:var(--sub);font-size:13px;max-width:680px;margin:0}.intro-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.meta-chip{font-size:11px;color:#59616d;background:#f5f6f8;border:1px solid #eceef1;padding:4px 9px;border-radius:5px}
+.controls{display:flex;align-items:center;gap:10px;margin:18px 0 13px}.searchbox{position:relative;flex:1;min-width:0}.searchbox span{position:absolute;left:12px;top:8px;color:#9299a3}.searchbox input{height:37px;width:100%;border:1px solid #e3e6eb;border-radius:7px;background:#fff;padding:0 12px 0 34px;outline:none;font-size:12px}.searchbox input:focus{border-color:#9bb8ff;box-shadow:0 0 0 2px #3370ff12}
+.action-btn,.mobile-menu{border:1px solid #e1e4e9;background:#fff;color:#525a66;border-radius:7px;height:37px;padding:0 11px;font-size:12px;white-space:nowrap}.action-btn:hover,.mobile-menu:hover{border-color:#b9c9eb;color:#245bdb}.mobile-menu{display:none}
+.progress{background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 14px;display:flex;align-items:center;gap:12px;margin-bottom:17px}.progress-title{font-size:11px;font-weight:650;white-space:nowrap}.progress-track{height:5px;background:#edf0f4;border-radius:10px;overflow:hidden;flex:1}.progress-fill{height:100%;width:0;background:var(--blue);transition:width .25s}.progress-text{font-size:11px;color:var(--muted);white-space:nowrap}
+.section-label{display:flex;align-items:center;gap:10px;margin:27px 0 10px;color:#8b929c;font-size:11px;font-weight:700;letter-spacing:.04em}.section-label:after{content:"";height:1px;background:#e5e8ec;flex:1}
+.lesson{background:#fff;border:1px solid var(--line);border-radius:10px;margin:0 0 12px;padding:23px 25px;scroll-margin-top:72px;box-shadow:var(--shadow);transition:border-color .15s}.lesson:hover{border-color:#cbd8f2}.lesson-head{display:flex;gap:12px;align-items:flex-start}.lesson-index{width:30px;height:30px;flex:0 0 30px;border-radius:7px;background:#edf3ff;color:#3370ff;display:grid;place-items:center;font-size:11px;font-weight:700}.lesson h3{font-size:17px;line-height:1.4;margin:0;font-weight:680}.lesson-tag{font-size:11px;color:var(--muted);margin-top:3px}
+.definition{background:#f7f9fc;border-left:3px solid #8aafff;padding:12px 14px;margin:17px 0 12px;border-radius:0 6px 6px 0;font-size:12px;color:#4d5662}.definition strong{display:block;color:#303741;margin-bottom:3px;font-size:12px}.rule-list{margin:0;padding-left:19px;color:#555e69;font-size:12px}.rule-list li{padding:2px 0}.example-head{display:flex;align-items:center;justify-content:space-between;margin:17px 0 8px}.example-head strong{font-size:12px}.example-head span{font-size:10px;color:var(--muted)}.examples{display:grid;grid-template-columns:1fr 1fr;gap:7px}.example{display:flex;gap:9px;align-items:flex-start;padding:9px 10px;border:1px solid #eef0f3;border-radius:7px;min-width:0}.example-index{color:#a3a9b1;font-size:10px;padding-top:2px}.example-copy{flex:1;min-width:0}.english{font-size:12px;line-height:1.5;font-weight:550;color:#303741;overflow-wrap:anywhere}.chinese{font-size:11px;line-height:1.45;color:#8a9099;margin-top:3px}.say{width:27px;height:27px;flex:0 0 27px;border:0;border-radius:6px;background:#f2f5fa;color:#3370ff;font-size:12px}.say:hover{background:#e7efff}.lesson-foot{border-top:1px solid #f0f1f3;margin-top:14px;padding-top:11px;display:flex;justify-content:space-between;align-items:center}.done-label{font-size:11px;color:#656d78;display:flex;align-items:center;gap:7px}.done-label input{accent-color:var(--blue);width:14px;height:14px}.lesson-foot small{font-size:10px;color:#a0a5ad}
+.empty{display:none;text-align:center;color:var(--muted);padding:30px;background:#fff;border:1px solid var(--line);border-radius:9px}
+footer{padding:23px 2px;color:#9aa0a8;font-size:11px;line-height:1.8}
+.drawer-shade{display:none}
+@media(max-width:900px){.app{grid-template-columns:220px minmax(0,1fr)}.content{padding:26px 24px 55px}.topbar{padding:0 22px}}
+@media(max-width:680px){
+ body{font-size:13px}.app{display:block}.sidebar{position:fixed;inset:0 auto 0 0;width:min(300px,84vw);height:100dvh;transform:translateX(-105%);transition:transform .22s ease;z-index:50;box-shadow:12px 0 36px #17203320}.sidebar.open{transform:translateX(0)}.drawer-shade{display:block;position:fixed;inset:0;background:#17203355;z-index:45;opacity:0;pointer-events:none;transition:opacity .2s}.drawer-shade.show{opacity:1;pointer-events:auto}
+ .topbar{height:50px;padding:0 14px}.mobile-menu{display:inline-flex;align-items:center;gap:7px;height:32px}.crumb{font-size:11px}.top-actions .action-btn{height:32px;padding:0 8px;font-size:11px}
+ .content{padding:14px 12px 42px}.intro{padding:20px 17px;border-radius:9px}.intro h2{font-size:22px;line-height:1.35}.intro p{font-size:12px;line-height:1.7}.intro-meta{margin-top:13px;gap:6px}.meta-chip{font-size:10px;padding:3px 7px}
+ .controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.searchbox{grid-column:1/-1}.searchbox input{height:40px;font-size:12px}.action-btn{height:36px;width:100%}
+ .progress{padding:10px 11px;gap:8px;margin-bottom:12px}.progress-title{font-size:10px}.progress-text{font-size:10px}
+ .section-label{margin:22px 0 9px}.lesson{padding:17px 14px;margin-bottom:9px;border-radius:8px;scroll-margin-top:60px}.lesson h3{font-size:16px}.lesson-index{width:28px;height:28px;flex-basis:28px}
+ .definition{font-size:12px;padding:10px 11px;margin:13px 0 10px}.rule-list{font-size:11px;padding-left:17px}.examples{grid-template-columns:1fr;gap:6px}.example{padding:9px 8px}.english{font-size:12px}.chinese{font-size:11px}.say{width:30px;height:30px;flex-basis:30px}.example-head{margin:14px 0 7px}.lesson-foot{margin-top:11px;padding-top:9px}
 }
-@media(max-width:390px){
- main{padding:0 12px}.sidebar{padding-left:12px;padding-right:12px}
- .hero{padding:22px 18px}.hero h1{font-size:26px}
- .lesson{padding:18px 14px}.lesson h2{font-size:18px}
- .examples-title small{display:none}
-}
-
-
-/* Feishu-inspired workspace */
-:root{--ink:#1f2329;--muted:#646a73;--line:#e5e6eb;--paper:#fff;--bg:#f5f6f7;--blue:#3370ff;--blue2:#e8f2ff;--green:#1f9a68;--shadow:0 1px 3px rgba(31,35,41,.06)}
-body{background:#f5f6f7;color:#1f2329;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0}
-.layout{max-width:1500px;grid-template-columns:248px minmax(0,1fr);gap:0;padding:0;min-height:100vh}
-.sidebar{top:0;height:100vh;border:0;border-right:1px solid #e8e9ed;border-radius:0;background:#f7f8fa;box-shadow:none;padding:18px 12px;z-index:30}
-.brand{padding:8px 10px 18px;margin-bottom:14px;border-bottom:1px solid #e8e9ed}
-.brand small{color:#3370ff;font-size:10px;letter-spacing:.08em}.brand h2{font-size:17px;font-weight:650;color:#1f2329}.brand p{font-size:12px;color:#8f959e}
-.nav-title{display:flex;align-items:center;justify-content:space-between;color:#8f959e;font-size:11px;padding:8px 10px}
-.nav-group{margin:4px 0 8px}.nav-group-toggle{display:flex;align-items:center;gap:7px;width:100%;padding:7px 10px;border:0;background:transparent;color:#646a73;text-align:left;border-radius:6px;font-size:12px;font-weight:600}
-.nav-group-toggle:hover{background:#eef0f3}.nav-group-toggle .chev{font-size:10px;transition:transform .18s}.nav-group.closed .chev{transform:rotate(-90deg)}.nav-group.closed .nav-group-items{display:none}.nav-group-items{padding-left:5px}
-.nav a{display:flex;align-items:center;gap:9px;padding:7px 10px;margin:2px 0;text-decoration:none;color:#4e5969;border-radius:6px;font-size:13px;transition:background .15s}
-.nav a:hover{background:#eef0f3;color:#1f2329}.nav a.active{background:#e1edff;color:#245bdb;font-weight:600}.nav .num{font-size:11px;color:#9aa1aa;width:20px}
-main{min-width:0;max-width:1120px;width:100%;margin:0 auto;padding:34px 52px 48px}
-.hero{background:#fff;color:#1f2329;border:1px solid #e8e9ed;border-radius:10px;box-shadow:none;padding:27px 30px}.hero:after{color:#3370ff;opacity:.045}.hero .eyebrow{color:#3370ff;opacity:1;font-size:10px}.hero h1{font-size:30px;font-weight:650;letter-spacing:-.6px}.hero p{color:#646a73;font-size:14px}
-.pill{color:#596579;background:#f5f6f7;border:1px solid #eceef1;border-radius:5px}
-.toolbar{margin:18px 0 14px}.search input{border:1px solid #e5e6eb;border-radius:6px;background:#fff;min-height:38px;font-size:13px}
-.btn{border:1px solid #dfe1e6;border-radius:6px;background:#fff;color:#4e5969;padding:7px 11px;min-height:36px;font-size:12px}.btn:hover{background:#f5f6f7;border-color:#c9cdd4;color:#245bdb;transform:none}.btn.primary{background:#3370ff;border-color:#3370ff}
-.progress-wrap{border:1px solid #e8e9ed;border-radius:8px;box-shadow:none;padding:10px 14px;margin-bottom:18px}
-.lesson{border:1px solid #e8e9ed;border-radius:9px;box-shadow:none;padding:25px 28px;margin-bottom:14px;scroll-margin-top:20px}.lesson:hover{border-color:#cbd8f3}.lesson-num{border-radius:7px;background:#eaf2ff;color:#3370ff}.lesson h2{font-size:20px;font-weight:650}.subtitle{color:#8f959e}
-.definition{background:#f7f8fa;border-left:3px solid #3370ff;border-radius:0 6px 6px 0;font-size:14px}.example{border:1px solid #eff0f2;border-radius:7px;background:#fff;padding:10px}.speak{border-radius:6px;background:#f5f6f7;color:#3370ff}.quiz{border-radius:7px;border-color:#e5e6eb}.toast{border-radius:7px}
-.mobile-directory,.sidebar-backdrop,.sidebar-collapse{display:none}
-.layout.sidebar-mini{grid-template-columns:68px minmax(0,1fr)}.layout.sidebar-mini .sidebar{padding:18px 8px}
-.layout.sidebar-mini .brand small,.layout.sidebar-mini .brand h2,.layout.sidebar-mini .brand p,.layout.sidebar-mini .nav-title,.layout.sidebar-mini .nav-group-toggle .group-label,.layout.sidebar-mini .nav a .nav-label,.layout.sidebar-mini .nav .num{display:none}
-.layout.sidebar-mini .brand{padding:8px 0;text-align:center}.layout.sidebar-mini .nav-group-toggle{justify-content:center;padding:8px 0}.layout.sidebar-mini .nav-group-items{padding:0}.layout.sidebar-mini .nav a{justify-content:center;padding:9px 0}
-@media(max-width:850px){
- .layout{display:block;padding:0;min-height:100vh}
- .sidebar{position:fixed;left:0;top:0;bottom:0;width:min(310px,84vw);height:100dvh;max-height:none;overflow:auto;transform:translateX(-105%);transition:transform .24s ease;z-index:60;padding:18px 13px;border:0;border-right:1px solid #e5e6eb;border-radius:0 12px 12px 0;box-shadow:8px 0 30px rgba(31,35,41,.12);background:#f8f9fb}
- .sidebar.drawer-open{transform:translateX(0)}.sidebar-backdrop{display:block;position:fixed;inset:0;background:rgba(31,35,41,.28);z-index:55;opacity:0;pointer-events:none;transition:opacity .2s}.sidebar-backdrop.show{opacity:1;pointer-events:auto}
- .brand{padding:8px 10px 16px;margin-bottom:10px}.brand h2{font-size:17px}.brand p{display:block}
- .nav-title{display:flex}.nav-group-toggle .group-label{display:inline}.nav a .nav-label{display:inline}.nav .num{display:inline}
- .nav{display:block;overflow:visible;padding:0}.nav a{white-space:normal;font-size:13px;padding:9px 10px}.nav-group-items{display:block;padding-left:5px}
- main{padding:18px 15px 32px;max-width:none}
- .mobile-directory{display:inline-flex;align-items:center;gap:7px;border:1px solid #e5e6eb;border-radius:6px;background:#fff;color:#3370ff;padding:8px 11px;font-size:12px;min-height:38px}
- .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.search{flex:1 1 100%;min-width:0}.tool-actions{display:flex;flex:1}.tool-actions .btn{flex:1}
- .hero{padding:21px 19px;border-radius:9px}.hero h1{font-size:25px}.hero p{font-size:13px}
- .lesson{padding:19px 16px;border-radius:8px;scroll-margin-top:12px}.lesson h2{font-size:18px}.examples{grid-template-columns:1fr}.progress-wrap{margin-bottom:13px}
-}
-@media(max-width:390px){main{padding:14px 11px 26px}.hero{padding:18px 16px}.hero h1{font-size:23px}.lesson{padding:17px 13px}}
-
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="layout">
-<div class="sidebar-backdrop" id="sidebarBackdrop"></div><aside class="sidebar" id="sidebar">
- <div class="brand"><small>EVERYDAY ENGLISH</small><h2>英语语法练习室</h2><p>从规则到表达，把语法用进生活。</p></div>
- <div class="nav-title"><span>学习目录</span><button class="sidebar-collapse" id="sidebarCollapse" title="收起目录">‹</button></div><nav class="nav" id="nav"></nav>
+<div class="drawer-shade" id="shade"></div>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brand-mark">E</div><h1>英语语法学习空间</h1><p>Everyday English · 日常表达指南</p></div>
+ <div class="nav-head"><span>课程目录</span><span>12 章</span></div>
+ <div class="nav-scroll"><nav id="nav"></nav></div>
+ <div class="sidebar-bottom">学习记录仅保存在当前设备</div>
 </aside>
-<main>
- <header class="hero"><div class="eyebrow">A practical grammar guide</div><h1>让语法真正走进日常对话</h1><p>用清晰规则和真实生活句子理解英语。每个知识点都配有中英例句、朗读按钮和学习进度记录。建议先读规则，再大声读例句。</p><div class="hero-meta"><span class="pill">12 个核心语法模块</span><span class="pill">120 条生活表达</span><span class="pill">支持语音朗读</span></div></header>
- <div class="toolbar"><button class="mobile-directory" id="mobileDirectory">☰ 课程目录 <span>12 章</span></button><label class="search"><span>⌕</span><input id="search" type="search" placeholder="搜索语法、英文句子或中文意思…"></label><div class="tool-actions"><button class="btn" id="voiceBtn">语音：自动选择</button><button class="btn" id="resetBtn">重置进度</button></div></div>
- <div class="progress-wrap"><strong style="font-size:13px">学习进度</strong><div class="progress-track"><div class="progress-fill" id="progress"></div></div><span class="progress-label" id="progressText">0 / 12 已完成</span></div>
- <div id="lessons"></div><div class="empty" id="empty">没有找到相关内容，试试其他关键词。</div>
- <footer>建议学习方式：理解规则 → 跟读例句 → 遮住中文复述 → 在真实场景中使用。<br>学习记录保存在当前浏览器，不会上传。</footer>
-</main></div><div class="toast" id="toast"></div>
+<div class="workspace">
+ <header class="topbar">
+  <div style="display:flex;align-items:center;gap:10px"><button class="mobile-menu" id="menuBtn">☰ <span>目录</span></button><div class="crumb">学习空间 <span style="padding:0 5px;color:#c0c4ca">/</span> <b id="crumbTitle">语法总览</b></div></div>
+  <div class="top-actions"><button class="action-btn" id="voiceBtn">语音设置：自动</button></div>
+ </header>
+ <main class="content">
+  <section class="intro"><div class="intro-label">Practical English Grammar</div><h2>把语法，变成你真正会说的英语。</h2><p>从清晰的规则出发，用生活中真实会说的句子建立语感。每个知识点都包含简明解释、使用规则和中英对照例句。读懂之后，记得开口跟读。</p><div class="intro-meta"><span class="meta-chip">12 个核心知识点</span><span class="meta-chip">120 条生活表达</span><span class="meta-chip">支持语音跟读</span></div></section>
+  <div class="controls"><label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="搜索语法、英文或中文释义…"></label><button class="action-btn" id="resetBtn">重置学习进度</button></div>
+  <div class="progress"><span class="progress-title">学习进度</span><div class="progress-track"><div class="progress-fill" id="progress"></div></div><span class="progress-text" id="progressText">0 / 12 已完成</span></div>
+  <div id="lessons"></div><div class="empty" id="empty">没有找到相关内容，换个关键词试试。</div>
+  <footer>推荐节奏：先理解规则 → 听一遍例句 → 跟读两遍 → 遮住中文尝试复述。<br>语音由浏览器提供；学习进度保存在本地设备。</footer>
+ </main>
+</div>
+</div>
 <script>
 const data = [
 {title:"Be 动词：am / is / are",tag:"身份、状态与位置",def:"Be 动词用于说明“是谁、怎么样、在哪里”，相当于中文里的“是 / 在 / 处于某种状态”。",rules:["I 搭配 am；he / she / it 或单数名词搭配 is；you / we / they 或复数名词搭配 are。","否定句在 be 后加 not；一般疑问句把 be 提到主语前。","结构：主语 + am / is / are + 名词 / 形容词 / 地点。"],examples:[["I'm a little tired today.","我今天有点累。"],["The fitting room is over there.","试衣间在那边。"],["Are you free this evening?","你今晚有空吗？"],["This coffee is really good.","这杯咖啡真的不错。"],["We're on the wrong train.","我们坐错火车了。"],["My keys are in my bag.","我的钥匙在包里。"],["Is everything okay?","一切都还好吗？"],["The store isn't open yet.","这家店还没开门。"],["I'm glad you're here.","你能来我很高兴。"],["The tickets are on your phone.","票在你的手机里。"]]},
@@ -154,35 +80,32 @@ const data = [
 {title:"介词：时间与地点",tag:"in / on / at 等高频用法",def:"介词用于表达时间、地点、方向及事物之间的关系。in、on、at 是最常见也最容易混淆的一组。",rules:["时间：at + 具体时刻（at 7）；on + 日期 / 星期（on Monday）；in + 月份 / 年份 / 较长时段（in July）。","地点：at 常指具体点位；in 常指空间内部或较大区域；on 常指表面或街道、楼层等固定搭配。","介词搭配需要结合语境记忆：on the bus、in a car、at work。"],examples:[["Let's meet at the entrance.","我们在入口处见面吧。"],["My birthday is in October.","我的生日在十月。"],["The shop is on the second floor.","商店在二楼。"],["I'll call you at around six.","我大约六点给你打电话。"],["She lives in the city centre.","她住在市中心。"],["There's a café across from the hotel.","酒店对面有一家咖啡馆。"],["I usually listen to podcasts on the bus.","我通常在公交车上听播客。"],["The keys are under the sofa.","钥匙在沙发下面。"],["We have a meeting on Friday morning.","我们周五上午有个会议。"],["He has been at the airport since noon.","他从中午起就一直在机场。"]]},
 {title:"现在完成时",tag:"过去发生，与现在有关",def:"现在完成时把过去的经历或动作与现在联系起来，常用于谈经历、结果、持续到现在的状态。",rules:["结构：主语 + have / has + 过去分词。","ever / never 常用于经历；just / already / yet 常用于近期完成；for / since 常用于持续。","有明确过去时间（yesterday、last year、in 2020）时，通常用一般过去时而不是现在完成时。"],examples:[["I've lost my wallet.","我的钱包丢了。（现在还没找到）"],["Have you ever been to Singapore?","你去过新加坡吗？"],["I've just finished my lunch.","我刚吃完午饭。"],["She has worked here for three years.","她在这里工作三年了。"],["We haven't booked the hotel yet.","我们还没订酒店。"],["I've already seen that movie.","那部电影我已经看过了。"],["How long have you known each other?","你们认识多久了？"],["He's never tried sushi before.","他以前从来没吃过寿司。"],["My phone has stopped working.","我的手机不能用了。"],["Have you talked to the manager yet?","你和经理谈过了吗？"]]}
 ];
-const $=s=>document.querySelector(s), doneKey='everyday-english-done-v1', voiceKey='everyday-english-voice-v1';
-let done=new Set(JSON.parse(localStorage.getItem(doneKey)||'[]')), preferred=localStorage.getItem(voiceKey)||'auto', chosenVoice=null;
-const nav=$('#nav'), root=$('#lessons');
+const $=s=>document.querySelector(s), doneKey='everyday-english-progress-v2',voiceKey='everyday-english-voice-v2';
+let done=new Set(JSON.parse(localStorage.getItem(doneKey)||'[]')),preferred=localStorage.getItem(voiceKey)||'auto';
+const groups=[{name:'基础表达',ids:[0]},{name:'核心时态',ids:[1,2,3,4]},{name:'名词与数量',ids:[5,6,7]},{name:'表达与比较',ids:[8,9,10,11]}];
+const nav=$('#nav'),root=$('#lessons');
+nav.innerHTML=groups.map((g,gi)=>'<section class="group"><button class="group-toggle" type="button" aria-expanded="true"><span class="arrow">⌄</span>'+g.name+'</button><div class="group-links">'+g.ids.map(i=>'<a class="nav-link" href="#lesson-'+i+'" data-id="'+i+'"><span class="nav-num">'+String(i+1).padStart(2,'0')+'</span><span>'+data[i].title+'</span></a>').join('')+'</div></section>').join('');
 function render(){
- const groups=[{name:'基础句型',ids:[0]},{name:'动词时态',ids:[1,2,3,4]},{name:'名词与存在句',ids:[5,6,7]},{name:'进阶表达',ids:[8,9,10,11]}];
- nav.innerHTML=groups.map((g,gi)=>'<div class="nav-group" data-group="'+gi+'"><button class="nav-group-toggle" type="button" aria-expanded="true"><span class="chev">⌄</span><span class="group-label">'+g.name+'</span></button><div class="nav-group-items">'+g.ids.map(i=>'<a href="#lesson-'+i+'" data-id="'+i+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span class="nav-label">'+data[i].title+'</span></a>').join('')+'</div></div>').join('');
- root.innerHTML=data.map((d,i)=>'<section class="lesson" id="lesson-'+i+'" data-search="'+[d.title,d.tag,d.def,...d.rules,...d.examples.flat()].join(' ').toLowerCase()+'"><div class="lesson-head"><div class="lesson-num">'+String(i+1).padStart(2,'0')+'</div><div><h2>'+d.title+'</h2><div class="subtitle">'+d.tag+'</div></div></div><div class="definition"><strong>语法定义</strong>'+d.def+'</div><div class="rule"><strong>核心规则</strong>'+d.rules.map((r,j)=>'<p>• '+r+'</p>').join('')+'</div><div class="examples-title"><h3>生活例句 · '+d.examples.length+' 句</h3><small>点击喇叭可朗读</small></div><div class="examples">'+d.examples.map((e,j)=>'<div class="example"><span class="idx">'+String(j+1).padStart(2,'0')+'</span><div class="example-content"><div class="en">'+e[0]+'</div><div class="zh">'+e[1]+'</div></div><button class="speak" title="朗读英文" aria-label="朗读：'+e[0]+'" data-say="'+encodeURIComponent(e[0])+'">▶</button></div>').join('')+'</div><div class="quiz"><details><summary>快速自测：'+(i===0?'“我现在很忙”怎么说？':i===1?'“她每天坐地铁上班”怎么说？':'用本节语法造一个你自己的句子。')+'</summary><p>'+(i===0?'提示：I + be 动词 + busy。':i===1?'提示：She + 动词三单 + every day。':'先判断句子的时间、主语和表达目的，再选择结构。')+'</p><p class="answer">'+(i===0?'I am busy right now.':i===1?'She takes the subway to work every day.':'试着替换例句中的人物、地点或时间，形成自己的表达。')+'</p></details></div><div class="lesson-foot"><label class="check"><input type="checkbox" data-done="'+i+'" '+(done.has(i)?'checked':'')+'> 我已掌握本节</label><span class="subtitle">'+d.examples.length+' 个实用表达</span></div></section>').join('');
+ root.innerHTML=data.map((d,i)=>'<div class="section-label" data-group-label="'+i+'" '+(groups.some(g=>g.ids[0]===i)?'':'style="display:none"')+'>'+((groups.find(g=>g.ids[0]===i)||{}).name||'')+'</div><section class="lesson" id="lesson-'+i+'" data-search="'+[d.title,d.tag,d.def,...d.rules,...d.examples.flat()].join(' ').toLowerCase().replace(/"/g,'&quot;')+'"><div class="lesson-head"><div class="lesson-index">'+String(i+1).padStart(2,'0')+'</div><div><h3>'+d.title+'</h3><div class="lesson-tag">'+d.tag+'</div></div></div><div class="definition"><strong>语法定义</strong>'+d.def+'</div><ol class="rule-list">'+d.rules.map(x=>'<li>'+x+'</li>').join('')+'</ol><div class="example-head"><strong>生活场景例句</strong><span>'+d.examples.length+' 个常用表达 · 点击喇叭跟读</span></div><div class="examples">'+d.examples.map((e,j)=>'<div class="example"><span class="example-index">'+String(j+1).padStart(2,'0')+'</span><div class="example-copy"><div class="english">'+e[0]+'</div><div class="chinese">'+e[1]+'</div></div><button class="say" data-say="'+encodeURIComponent(e[0])+'" aria-label="朗读英文">▶</button></div>').join('')+'</div><div class="lesson-foot"><label class="done-label"><input type="checkbox" data-done="'+i+'" '+(done.has(i)?'checked':'')+'> 标记为已掌握</label><small>'+d.examples.length+' 条例句</small></div></section>').join('');
  updateProgress();
 }
-nav.addEventListener('click',e=>{const toggle=e.target.closest('.nav-group-toggle');if(toggle){const group=toggle.closest('.nav-group');group.classList.toggle('closed');toggle.setAttribute('aria-expanded',String(!group.classList.contains('closed')));return}if(e.target.closest('a'))closeDrawer()});
-function closeDrawer(){document.querySelector('#sidebar').classList.remove('drawer-open');document.querySelector('#sidebarBackdrop').classList.remove('show')}
-document.querySelector('#mobileDirectory').addEventListener('click',()=>{document.querySelector('#sidebar').classList.add('drawer-open');document.querySelector('#sidebarBackdrop').classList.add('show')});
-document.querySelector('#sidebarBackdrop').addEventListener('click',closeDrawer);
-document.querySelector('#sidebarCollapse').addEventListener('click',()=>document.querySelector('.layout').classList.toggle('sidebar-mini'));
 function updateProgress(){document.querySelectorAll('[data-done]').forEach(c=>c.checked=done.has(+c.dataset.done));$('#progress').style.width=(done.size/data.length*100)+'%';$('#progressText').textContent=done.size+' / '+data.length+' 已完成';localStorage.setItem(doneKey,JSON.stringify([...done]));}
-function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
-function voices(){if(!('speechSynthesis'in window))return[];return speechSynthesis.getVoices().filter(v=>/^en(-|_)/i.test(v.lang))}
-function chooseVoice(){const vs=voices();if(!vs.length)return null;if(preferred!=='auto')return vs.find(v=>v.name===preferred)||null;return vs.find(v=>!v.localService&&/^en-US/i.test(v.lang))||vs.find(v=>!v.localService)||vs.find(v=>/^en-US/i.test(v.lang))||vs[0]}
-function speak(text,forceLocal=false){if(!('speechSynthesis'in window)){toast('此浏览器不支持语音朗读');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';let v=forceLocal?voices().find(x=>x.localService):chooseVoice();if(v)u.voice=v;u.rate=.92;u.onstart=()=>{};u.onerror=()=>{if(!forceLocal){const local=voices().find(x=>x.localService);if(local){const retry=new SpeechSynthesisUtterance(text);retry.voice=local;retry.lang='en-US';retry.rate=.92;speechSynthesis.speak(retry);toast('在线语音不可用，已切换浏览器本地语音')}}};speechSynthesis.speak(u)}
-if('speechSynthesis'in window){speechSynthesis.onvoiceschanged=()=>{chosenVoice=chooseVoice()};setTimeout(()=>{chosenVoice=chooseVoice()},400)}
-root.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){speak(decodeURIComponent(b.dataset.say));b.classList.add('playing');setTimeout(()=>b.classList.remove('playing'),900)}});
+function closeDrawer(){$('#sidebar').classList.remove('open');$('#shade').classList.remove('show')}
+$('#menuBtn').addEventListener('click',()=>{$('#sidebar').classList.add('open');$('#shade').classList.add('show')});
+$('#shade').addEventListener('click',closeDrawer);
+nav.addEventListener('click',e=>{const t=e.target.closest('.group-toggle');if(t){const g=t.closest('.group');g.classList.toggle('closed');t.setAttribute('aria-expanded',String(!g.classList.contains('closed')));return}if(e.target.closest('a'))closeDrawer()});
+function voices(){return 'speechSynthesis'in window?speechSynthesis.getVoices().filter(v=>/^en(-|_)/i.test(v.lang)):[]}
+function speak(text){if(!('speechSynthesis'in window)){alert('当前浏览器不支持语音朗读');return}speechSynthesis.cancel();const vs=voices();let v=preferred==='local'?vs.find(x=>x.localService):preferred==='online'?vs.find(x=>!x.localService):vs.find(x=>!x.localService&&/^en-US/i.test(x.lang))||vs.find(x=>!x.localService)||vs.find(x=>/^en-US/i.test(x.lang))||vs[0];const u=new SpeechSynthesisUtterance(text);u.lang='en-US';if(v)u.voice=v;u.rate=.92;u.onerror=()=>{if(preferred!=='local'){const local=vs.find(x=>x.localService);if(local){const retry=new SpeechSynthesisUtterance(text);retry.voice=local;retry.lang='en-US';retry.rate=.92;speechSynthesis.speak(retry)}}};speechSynthesis.speak(u)}
+root.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(decodeURIComponent(b.dataset.say))});
 root.addEventListener('change',e=>{if(e.target.matches('[data-done]')){const i=+e.target.dataset.done;e.target.checked?done.add(i):done.delete(i);updateProgress()}});
-$('#search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let count=0;document.querySelectorAll('.lesson').forEach(s=>{const yes=!q||s.dataset.search.includes(q);s.style.display=yes?'':'none';if(yes)count++});$('#empty').style.display=count?'none':'block'});
-$('#resetBtn').onclick=()=>{if(confirm('确定清空全部学习进度吗？')){done.clear();updateProgress();toast('学习进度已重置')}};
-$('#voiceBtn').onclick=()=>{const vs=voices();if(!vs.length){toast('暂未检测到英语语音，将使用浏览器默认语音');speak('Hello, nice to meet you.');return}const net=vs.find(v=>!v.localService);if(preferred==='auto'&&net){preferred=net.name;toast('已优先选择在线语音：'+net.name)}else if(preferred!=='local'){preferred='local';toast('已切换为本地语音')}else{preferred='auto';toast('已恢复自动选择在线优先')}localStorage.setItem(voiceKey,preferred);$('#voiceBtn').textContent='语音：'+(preferred==='auto'?'自动选择':preferred==='local'?'本地语音':preferred);speak('Hello, nice to meet you.')};
-$('#voiceBtn').textContent='语音：'+(preferred==='auto'?'自动选择':preferred==='local'?'本地语音':preferred);
+$('#search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let count=0;document.querySelectorAll('.lesson').forEach(s=>{const yes=!q||s.dataset.search.includes(q);s.style.display=yes?'':'none';if(yes)count++});document.querySelectorAll('.section-label').forEach(el=>{const i=+el.dataset.groupLabel;const yes=document.querySelector('#lesson-'+i)?.style.display!=='none';el.style.display=yes&&(!q||yes)?'':'none'});$('#empty').style.display=count?'none':'block'});
+$('#resetBtn').addEventListener('click',()=>{if(confirm('确定清空全部学习进度吗？')){done.clear();updateProgress()}});
+$('#voiceBtn').addEventListener('click',()=>{preferred=preferred==='auto'?'online':preferred==='online'?'local':'auto';localStorage.setItem(voiceKey,preferred);$('#voiceBtn').textContent='语音设置：'+({auto:'自动',online:'在线优先',local:'本地'}[preferred]);speak('Hello, nice to meet you.')});
+$('#voiceBtn').textContent='语音设置：'+({auto:'自动',online:'在线优先',local:'本地'}[preferred]);
 render();
-const sections=[...document.querySelectorAll('.lesson')], links=[...document.querySelectorAll('.nav a')];
-if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.dataset.id===en.target.id.replace('lesson-','')))}}),{rootMargin:'-15% 0px -70% 0px'});sections.forEach(s=>io.observe(s))}
-if('serviceWorker'in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+const sections=[...document.querySelectorAll('.lesson')],links=[...document.querySelectorAll('.nav-link')];
+if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(en=>{if(en.isIntersecting){const id=en.target.id.replace('lesson-','');links.forEach(a=>a.classList.toggle('active',a.dataset.id===id));$('#crumbTitle').textContent=data[+id].title}}),{rootMargin:'-12% 0px -72% 0px'});sections.forEach(s=>io.observe(s))}
+if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
-</body></html>
+</body>
+</html>
