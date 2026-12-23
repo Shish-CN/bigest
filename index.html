@@ -94,8 +94,38 @@ function closeDrawer(){$('#sidebar').classList.remove('open');$('#shade').classL
 $('#menuBtn').addEventListener('click',()=>{$('#sidebar').classList.add('open');$('#shade').classList.add('show')});
 $('#shade').addEventListener('click',closeDrawer);
 nav.addEventListener('click',e=>{const t=e.target.closest('.group-toggle');if(t){const g=t.closest('.group');g.classList.toggle('closed');t.setAttribute('aria-expanded',String(!g.classList.contains('closed')));return}const link=e.target.closest('.nav-link');if(link){links.forEach(a=>a.classList.toggle('active',a===link));const id=Number(link.dataset.id);if(Number.isInteger(id)&&data[id])$('#crumbTitle').textContent=data[id].title;closeDrawer()}});
-function voices(){return 'speechSynthesis'in window?speechSynthesis.getVoices().filter(v=>/^en(-|_)/i.test(v.lang)):[]}
-function speak(text){if(!('speechSynthesis'in window)){alert('当前浏览器不支持语音朗读');return}speechSynthesis.cancel();const vs=voices();let v=preferred==='local'?vs.find(x=>x.localService):preferred==='online'?vs.find(x=>!x.localService):vs.find(x=>!x.localService&&/^en-US/i.test(x.lang))||vs.find(x=>!x.localService)||vs.find(x=>/^en-US/i.test(x.lang))||vs[0];const u=new SpeechSynthesisUtterance(text);u.lang='en-US';if(v)u.voice=v;u.rate=.92;u.onerror=()=>{if(preferred!=='local'){const local=vs.find(x=>x.localService);if(local){const retry=new SpeechSynthesisUtterance(text);retry.voice=local;retry.lang='en-US';retry.rate=.92;speechSynthesis.speak(retry)}}};speechSynthesis.speak(u)}
+let activeUtterance=null;
+function voices(){
+ if(!('speechSynthesis'in window))return [];
+ return speechSynthesis.getVoices().filter(v=>/^en(-|_)/i.test(v.lang));
+}
+function chooseVoice(vs){
+ // iOS Safari 通常只提供系统本地声音；“在线优先”找不到时也必须回退。
+ if(preferred==='local')return vs.find(x=>x.localService)||vs[0]||null;
+ if(preferred==='online')return vs.find(x=>!x.localService)||vs[0]||null;
+ return vs.find(x=>/^en-US/i.test(x.lang))||vs[0]||null;
+}
+function speak(text){
+ if(!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance==='undefined'){
+  alert('当前浏览器不支持语音朗读');return;
+ }
+ const synth=window.speechSynthesis;
+ synth.cancel();
+ // Safari/iOS 偶尔会残留暂停状态；resume 可清理该状态。
+ try{synth.resume()}catch(e){}
+ const vs=voices();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang='en-US';u.rate=.92;
+ const v=chooseVoice(vs);
+ if(v)u.voice=v;
+ // 保留 utterance 引用，避免 Safari 播放过程中被回收。
+ activeUtterance=u;
+ u.onend=()=>{if(activeUtterance===u)activeUtterance=null};
+ u.onerror=()=>{if(activeUtterance===u)activeUtterance=null};
+ synth.speak(u);
+ // iOS Safari 偶发 speak 后队列停住，轻量恢复队列。
+ window.setTimeout(()=>{if(activeUtterance===u&&synth.paused){try{synth.resume()}catch(e){}}},250);
+}
 root.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(decodeURIComponent(b.dataset.say))});
 root.addEventListener('change',e=>{if(e.target.matches('[data-done]')){const i=+e.target.dataset.done;e.target.checked?done.add(i):done.delete(i);updateProgress()}});
 $('#search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let count=0;document.querySelectorAll('.lesson').forEach(s=>{const yes=!q||s.dataset.search.includes(q);s.style.display=yes?'':'none';if(yes)count++});document.querySelectorAll('.section-label').forEach(el=>{const i=+el.dataset.groupLabel;const yes=document.querySelector('#lesson-'+i)?.style.display!=='none';el.style.display=yes&&(!q||yes)?'':'none'});$('#empty').style.display=count?'none':'block'});
