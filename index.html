@@ -25,7 +25,7 @@
 .progress{background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 14px;display:flex;align-items:center;gap:12px;margin-bottom:17px}.progress-title{font-size:11px;font-weight:650;white-space:nowrap}.progress-track{height:5px;background:#edf0f4;border-radius:10px;overflow:hidden;flex:1}.progress-fill{height:100%;width:0;background:var(--blue);transition:width .25s}.progress-text{font-size:11px;color:var(--muted);white-space:nowrap}
 .section-label{display:flex;align-items:center;gap:10px;margin:27px 0 10px;color:#8b929c;font-size:11px;font-weight:700;letter-spacing:.04em}.section-label:after{content:"";height:1px;background:#e5e8ec;flex:1}
 .lesson{background:#fff;border:1px solid var(--line);border-radius:10px;margin:0 0 12px;padding:23px 25px;scroll-margin-top:72px;box-shadow:var(--shadow);transition:border-color .15s}.lesson:hover{border-color:#cbd8f2}.lesson-head{display:flex;gap:12px;align-items:flex-start}.lesson-index{width:30px;height:30px;flex:0 0 30px;border-radius:7px;background:#edf3ff;color:#3370ff;display:grid;place-items:center;font-size:11px;font-weight:700}.lesson h3{font-size:17px;line-height:1.4;margin:0;font-weight:680}.lesson-tag{font-size:11px;color:var(--muted);margin-top:3px}
-.definition{background:#f7f9fc;border-left:3px solid #8aafff;padding:12px 14px;margin:17px 0 12px;border-radius:0 6px 6px 0;font-size:12px;color:#4d5662}.definition strong{display:block;color:#303741;margin-bottom:3px;font-size:12px}.rule-list{margin:0;padding-left:19px;color:#555e69;font-size:12px}.rule-list li{padding:2px 0}.example-head{display:flex;align-items:center;justify-content:space-between;margin:17px 0 8px}.example-head strong{font-size:12px}.example-head span{font-size:10px;color:var(--muted)}.examples{display:grid;grid-template-columns:1fr 1fr;gap:7px}.example{display:flex;gap:9px;align-items:flex-start;padding:9px 10px;border:1px solid #eef0f3;border-radius:7px;min-width:0}.example-index{color:#a3a9b1;font-size:10px;padding-top:2px}.example-copy{flex:1;min-width:0}.english{font-size:12px;line-height:1.5;font-weight:550;color:#303741;overflow-wrap:anywhere}.chinese{font-size:11px;line-height:1.45;color:#8a9099;margin-top:3px}.say{width:27px;height:27px;flex:0 0 27px;border:0;border-radius:6px;background:#f2f5fa;color:#3370ff;font-size:12px}.say:hover{background:#e7efff}.lesson-foot{border-top:1px solid #f0f1f3;margin-top:14px;padding-top:11px;display:flex;justify-content:space-between;align-items:center}.done-label{font-size:11px;color:#656d78;display:flex;align-items:center;gap:7px}.done-label input{accent-color:var(--blue);width:14px;height:14px}.lesson-foot small{font-size:10px;color:#a0a5ad}
+.definition{background:#f7f9fc;border-left:3px solid #8aafff;padding:12px 14px;margin:17px 0 12px;border-radius:0 6px 6px 0;font-size:12px;color:#4d5662}.definition strong{display:block;color:#303741;margin-bottom:3px;font-size:12px}.rule-list{margin:0;padding-left:19px;color:#555e69;font-size:12px}.rule-list li{padding:2px 0}.example-head{display:flex;align-items:center;justify-content:space-between;margin:17px 0 8px}.example-head strong{font-size:12px}.example-head span{font-size:10px;color:var(--muted)}.examples{display:grid;grid-template-columns:1fr 1fr;gap:7px}.example{display:flex;gap:9px;align-items:flex-start;padding:9px 10px;border:1px solid #eef0f3;border-radius:7px;min-width:0}.example-index{color:#a3a9b1;font-size:10px;padding-top:2px}.example-copy{flex:1;min-width:0}.english{font-size:12px;line-height:1.5;font-weight:550;color:#303741;overflow-wrap:anywhere}.chinese{font-size:11px;line-height:1.45;color:#8a9099;margin-top:3px}.analysis{margin-top:7px;padding:8px 10px;background:#f7f9fc;border:1px solid #edf0f5;border-radius:6px;color:#69717d;font-size:11px;line-height:1.65}.analysis-label{color:#3370ff;font-weight:700;margin-right:5px}.analysis strong{color:#303f59;font-weight:750;background:#eaf1ff;border-radius:3px;padding:0 2px}.say{width:27px;height:27px;flex:0 0 27px;border:0;border-radius:6px;background:#f2f5fa;color:#3370ff;font-size:12px}.say:hover{background:#e7efff}.lesson-foot{border-top:1px solid #f0f1f3;margin-top:14px;padding-top:11px;display:flex;justify-content:space-between;align-items:center}.done-label{font-size:11px;color:#656d78;display:flex;align-items:center;gap:7px}.done-label input{accent-color:var(--blue);width:14px;height:14px}.lesson-foot small{font-size:10px;color:#a0a5ad}
 .empty{display:none;text-align:center;color:var(--muted);padding:30px;background:#fff;border:1px solid var(--line);border-radius:9px}
 footer{padding:23px 2px;color:#9aa0a8;font-size:11px;line-height:1.8}
 .drawer-shade{display:none}
@@ -86,8 +86,54 @@ const groups=[{name:'基础表达',ids:[0]},{name:'核心时态',ids:[1,2,3,4]},
 const nav=$('#nav'),root=$('#lessons');
 nav.innerHTML=groups.map((g,gi)=>'<section class="group"><button class="group-toggle" type="button" aria-expanded="true"><span class="arrow">⌄</span>'+g.name+'</button><div class="group-links">'+g.ids.map(i=>'<a class="nav-link" href="#lesson-'+i+'" data-id="'+i+'"><span class="nav-num">'+String(i+1).padStart(2,'0')+'</span><span>'+data[i].title+'</span></a>').join('')+'</div></section>').join('');
 function render(){
- root.innerHTML=data.map((d,i)=>'<div class="section-label" data-group-label="'+i+'" '+(groups.some(g=>g.ids[0]===i)?'':'style="display:none"')+'>'+((groups.find(g=>g.ids[0]===i)||{}).name||'')+'</div><section class="lesson" id="lesson-'+i+'" data-search="'+[d.title,d.tag,d.def,...d.rules,...d.examples.flat()].join(' ').toLowerCase().replace(/"/g,'&quot;')+'"><div class="lesson-head"><div class="lesson-index">'+String(i+1).padStart(2,'0')+'</div><div><h3>'+d.title+'</h3><div class="lesson-tag">'+d.tag+'</div></div></div><div class="definition"><strong>语法定义</strong>'+d.def+'</div><ol class="rule-list">'+d.rules.map(x=>'<li>'+x+'</li>').join('')+'</ol><div class="example-head"><strong>生活场景例句</strong><span>'+d.examples.length+' 个常用表达 · 点击喇叭跟读</span></div><div class="examples">'+d.examples.map((e,j)=>'<div class="example"><span class="example-index">'+String(j+1).padStart(2,'0')+'</span><div class="example-copy"><div class="english">'+e[0]+'</div><div class="chinese">'+e[1]+'</div></div><button class="say" data-say="'+encodeURIComponent(e[0])+'" aria-label="朗读英文">▶</button></div>').join('')+'</div><div class="lesson-foot"><label class="done-label"><input type="checkbox" data-done="'+i+'" '+(done.has(i)?'checked':'')+'> 标记为已掌握</label><small>'+d.examples.length+' 条例句</small></div></section>').join('');
+ root.innerHTML=data.map((d,i)=>'<div class="section-label" data-group-label="'+i+'" '+(groups.some(g=>g.ids[0]===i)?'':'style="display:none"')+'>'+((groups.find(g=>g.ids[0]===i)||{}).name||'')+'</div><section class="lesson" id="lesson-'+i+'" data-search="'+[d.title,d.tag,d.def,...d.rules,...d.examples.flat()].join(' ').toLowerCase().replace(/"/g,'&quot;')+'"><div class="lesson-head"><div class="lesson-index">'+String(i+1).padStart(2,'0')+'</div><div><h3>'+d.title+'</h3><div class="lesson-tag">'+d.tag+'</div></div></div><div class="definition"><strong>语法定义</strong>'+d.def+'</div><ol class="rule-list">'+d.rules.map(x=>'<li>'+x+'</li>').join('')+'</ol><div class="example-head"><strong>生活场景例句</strong><span>'+d.examples.length+' 个常用表达 · 点击喇叭跟读</span></div><div class="examples">'+d.examples.map((e,j)=>'<div class="example"><span class="example-index">'+String(j+1).padStart(2,'0')+'</span><div class="example-copy"><div class="english">'+e[0]+'</div><div class="chinese">'+e[1]+'</div><div class="analysis"><span class="analysis-label">句子解析</span>'+analyzeExample(i,e[0])+'</div></div><button class="say" data-say="'+encodeURIComponent(e[0])+'" aria-label="朗读英文">▶</button></div>').join('')+'</div><div class="lesson-foot"><label class="done-label"><input type="checkbox" data-done="'+i+'" '+(done.has(i)?'checked':'')+'> 标记为已掌握</label><small>'+d.examples.length+' 条例句</small></div></section>').join('');
  updateProgress();
+}
+function analyzeExample(i,s){
+ const bold=x=>'<strong>'+x+'</strong>';
+ const subject=()=>{
+  const m=s.match(/^(I|I'm|We|We're|You|You're|They|They're|He|He's|She|She's|It|It's|This|That|There|My\s+\w+|The\s+\w+|\w+)(?=\s)/i);
+  return m?m[0]:'句首主语';
+ };
+ const beMatch=s.match(/\b(am|is|are|isn't|aren't|I'm|we're|you're|they're|he's|she's|it's)\b/i);
+ const ingMatch=s.match(/\b(am|is|are)\s+\w+ing\b/i);
+ const pastMatch=s.match(/\b(bought|missed|left|had|was|were|started|invited|called|got|slept|saw|went|came|lost)\b/i);
+ const modalMatch=s.match(/\b(can't|cannot|could|can|shouldn't|should|mustn't|must|may|might)\b/i);
+ const prepMatch=s.match(/\b(in|on|at|under|across from|near|after|before|for|since)\b/i);
+ const articleMatch=s.match(/\b(a|an|the)\s+([a-z]+)/i);
+ const ppMatch=s.match(/\b(have|has|'ve|'s)\s+([a-z]+(?:ed|en|n|t))\b/i);
+ const compareMatch=s.match(/\b(more\s+\w+|most\s+\w+|\w+er|best|better|worse|worst)\b/i);
+ const thereMatch=s.match(/\bthere\s+(is|are|was|were|will be)\b/i);
+ const futureMatch=s.match(/\b(will|won't|going to)\b/i);
+ const doMatch=s.match(/\b(do|does|don't|doesn't)\b/i);
+ const highlight=m=>m?bold(m[0]):'';
+ switch(i){
+ case 0:
+  return (beMatch?'主语 '+bold(subject())+' + be 动词 '+highlight(beMatch)+' + 后面的身份、状态或地点。':'本句用 be 动词连接主语和后面的状态/信息。')+' 注意 be 动词要与主语在人称和数上保持一致。';
+ case 1:
+  return (doMatch?'本句通过 '+highlight(doMatch)+' 构成疑问或否定，后面的实义动词用原形。':'本句使用一般现在时，描述习惯、事实或固定情况。')+(/\b(works|lives|saves|gets|leaves)\b/i.test(s)?' 第三人称单数作主语时，动词通常加 <strong>-s / -es</strong>。':' 重点看主语与动词形式的搭配。');
+ case 2:
+  return '现在进行时结构：主语 + '+(ingMatch?highlight(ingMatch):bold('am / is / are + 动词-ing'))+'。be 动词体现主语的人称，-ing 表示动作正在进行。';
+ case 3:
+  return (pastMatch?'核心过去式是 '+highlight(pastMatch)+'，表示动作发生在过去并已结束。':'本句使用一般过去时，叙述已经结束的过去事件。')+(/\b(did|didn't)\b/i.test(s)?' <strong>did / didn’t</strong> 后必须接动词原形。':' 注意不规则动词的过去式形式。');
+ case 4:
+  return futureMatch?'将来表达的核心是 '+highlight(futureMatch)+'：<strong>will + 动词原形</strong> 常表示临时决定/预测；<strong>be going to + 动词原形</strong> 常表示已有计划或迹象。':'本句用现在进行时表达已经安排好的将来日程，时间信息帮助明确未来含义。';
+ case 5:
+  return articleMatch?'名词短语是 '+highlight(articleMatch)+'：<strong>a / an</strong> 表示泛指的一个，<strong>the</strong> 表示特指或双方已知。':'本句通过冠词限定名词。判断重点不是中文是否有“一个”，而是名词是否泛指或特指。';
+ case 6:
+  return '数量表达要看名词是否可数：'+(/\b(many|few|eggs|people|bottles|questions)\b/i.test(s)?'可数名词可用 <strong>many / a few</strong>，并注意复数形式。':/\b(much|little|rice|luggage|time|milk|advice|fruit)\b/i.test(s)?'不可数名词常搭配 <strong>much / a little</strong>，通常不加复数 -s。':'本句重点是数量词与名词类型的搭配。');
+ case 7:
+  return thereMatch?'There be 结构：'+highlight(thereMatch)+' + 名词，表示某处存在某物。be 动词由后面的名词单复数决定。':'本句使用 There be 句型描述某物的存在、数量或情况。';
+ case 8:
+  return modalMatch?'情态动词是 '+highlight(modalMatch)+'，后面接动词原形。它表达能力、请求、建议、许可或义务；注意 <strong>mustn’t</strong> 是“禁止”，<strong>don’t have to</strong> 是“不必”。':'本句通过情态表达建议、许可或必要性；情态动词后接动词原形。';
+ case 9:
+  return compareMatch?'比较表达是 '+highlight(compareMatch)+'。比较级通常与 <strong>than</strong> 连用；最高级通常在前面加 <strong>the</strong>，表示范围内最突出。':'本句通过比较级或最高级比较对象，注意比较范围和 than / the 的使用。';
+ case 10:
+  return prepMatch?'关键介词是 '+highlight(prepMatch)+'，用于标记时间、地点或方位关系。介词含义要结合后面的名词和固定搭配理解。':'本句通过介词表达时间、地点或事物之间的关系，重点记住完整介词短语。';
+ case 11:
+  return ppMatch?'现在完成时结构：主语 + <strong>have / has</strong> + 过去分词；本句核心 '+highlight(ppMatch)+'，把过去的动作或经历与现在联系起来。':'本句使用现在完成时，强调过去发生的事对现在的影响、经历或持续状态。';
+ default:return '先找主语，再找谓语动词，最后观察句子中的关键语法结构。';
+ }
 }
 function updateProgress(){document.querySelectorAll('[data-done]').forEach(c=>c.checked=done.has(+c.dataset.done));$('#progress').style.width=(done.size/data.length*100)+'%';$('#progressText').textContent=done.size+' / '+data.length+' 已完成';localStorage.setItem(doneKey,JSON.stringify([...done]));}
 function closeDrawer(){$('#sidebar').classList.remove('open');$('#shade').classList.remove('show')}
